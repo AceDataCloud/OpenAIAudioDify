@@ -1,0 +1,75 @@
+identity:
+  name: transcribe_clip
+  author: acedatacloud
+  label:
+    en_US: Transcribe Clip and Make Captions
+    zh_Hans: 转写音频并生成字幕
+description:
+  human:
+    en_US: Produce a transcript, timed segments and SRT captions from WAV or MP3 bytes.
+    zh_Hans: 从 WAV 或 MP3 字节生成转写文本、结构化时间段和 SRT 字幕。
+  llm: Transcribe a WAV or MP3 clip that the user or workflow is authorized to process.
+parameters:
+  - name: audio_base64
+    type: string
+    required: true
+    label:
+      en_US: Base64 audio bytes
+      zh_Hans: Base64 音频内容
+    human_description:
+      en_US: Standard base64 data, up to 8 MiB decoded.
+      zh_Hans: 标准 Base64 音频字节，解码后最多 8 MiB。
+    llm_description: Standard base64 audio bytes. A URL or a data URI is not accepted.
+    form: llm
+  - name: audio_format
+    type: select
+    required: true
+    default: wav
+    label:
+      en_US: Audio format
+      zh_Hans: 音频格式
+    human_description:
+      en_US: Select the original format of the audio bytes.
+      zh_Hans: 选择原音频字节的格式。
+    form: form
+    options:
+      - value: wav
+        label:
+          en_US: WAV
+          zh_Hans: WAV
+      - value: mp3
+        label:
+          en_US: MP3
+          zh_Hans: MP3
+  - name: language
+    type: string
+    required: false
+    default: ''
+    label:
+      en_US: Spoken language code
+      zh_Hans: 语种代码
+    human_description:
+      en_US: Optional two-letter ISO 639-1 code. Leave empty for automatic detection.
+      zh_Hans: 选填两位 ISO 639-1 代码。留空时自动识别。
+    form: form
+output_schema:
+  type: object
+  properties:
+    transcript:
+      type: string
+      description: Caption text in chronological order.
+    srt:
+      type: string
+      description: UTF-8 SRT subtitle text.
+    segments:
+      type: array
+      description: Text segments with integer start and end milliseconds.
+      items:
+        type: object
+        properties:
+          start_ms: {type: number}
+          end_ms: {type: number}
+          text: {type: string}
+extra:
+  python:
+    source: tools/transcribe_clip.py
