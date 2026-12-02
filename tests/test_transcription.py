@@ -9,6 +9,7 @@ from tools.client import API, MODEL, AudioTranscription, parse_srt
 WAV = b"RIFF\x28\x00\x00\x00WAVEfixture"
 MP3 = b"ID3fixture"
 SRT = "\ufeff1\r\n00:00:00,000 --> 00:00:00,125\r\nHello\r\n\r\n2\r\n00:00:00,125 --> 00:00:00,250\r\nWorld\r\n"
+SRT_BYTES = SRT.encode()
 EXPECTED = [
     {"start_ms": 0, "end_ms": 125, "text": "Hello"},
     {"start_ms": 125, "end_ms": 250, "text": "World"},
@@ -16,7 +17,7 @@ EXPECTED = [
 
 
 class Reply:
-    def __init__(self, value=SRT.encode(), status=200):
+    def __init__(self, value=SRT_BYTES, status=200):
         self.body = value
         self.status_code = status
 

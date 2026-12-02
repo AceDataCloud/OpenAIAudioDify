@@ -123,8 +123,9 @@ class AudioTranscription:
             result = json.loads(raw)
         except (ValueError, RecursionError):
             raise RuntimeError("Ace returned an invalid model catalog.") from None
-        if not (isinstance(result, dict) and isinstance(result.get("data"), list)):
-            raise RuntimeError("Ace returned an invalid model catalog.")
+        if isinstance(result, dict) and isinstance(result.get("data"), list):
+            return
+        raise RuntimeError("Ace returned an invalid model catalog.")
 
     def transcribe(self, raw: Any, format_name: Any, language: Any = "") -> dict:
         audio = audio_bytes(raw, format_name)
