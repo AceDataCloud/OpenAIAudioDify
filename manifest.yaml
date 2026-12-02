@@ -1,0 +1,39 @@
+version: 0.1.0
+type: plugin
+author: acedatacloud
+name: ace_audio_transcription
+label:
+  en_US: Audio Transcription by Ace Data Cloud
+  zh_Hans: Ace 音频转写与字幕
+description:
+  en_US: Turn spoken WAV and MP3 clips into transcripts, timed segments and SRT captions in Dify Workflows.
+  zh_Hans: 在 Dify 工作流中将 WAV、MP3 语音转成文本、时间段和 SRT 字幕。
+icon: icon.png
+icon_dark: icon.png
+tags:
+  - productivity
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/ace_audio_transcription.yaml
+meta:
+  version: 0.0.2
+  minimum_dify_version: 1.17.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main
+created_at: '2026-12-02T00:00:00+08:00'
+privacy: PRIVACY.md
+repo: https://github.com/AceDataCloud/OpenAIAudioDify
+contact: dev@acedata.cloud
+network:
+  domains:
+    - api.acedata.cloud

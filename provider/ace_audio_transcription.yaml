@@ -1,0 +1,28 @@
+identity:
+  author: acedatacloud
+  name: ace_audio_transcription
+  label:
+    en_US: Ace Audio Transcription
+    zh_Hans: Ace 音频转写与字幕
+  description:
+    en_US: Transcribe speech and return SRT captions with structured timing.
+    zh_Hans: 转写语音并返回 SRT 字幕及结构化时间段。
+  icon: icon.png
+  tags:
+    - productivity
+credentials_for_provider:
+  acedata_bearer_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Ace Data Cloud General application key
+      zh_Hans: Ace Data Cloud 通用应用密钥
+    help:
+      en_US: Enable OpenAI audio and read-only model catalog access for this key.
+      zh_Hans: 应用密钥须可访问 OpenAI 音频接口和只读模型目录。
+    url: https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen
+extra:
+  python:
+    source: provider/ace_audio_transcription.py
+tools:
+  - tools/transcribe_clip.yaml
