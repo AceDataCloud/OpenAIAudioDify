@@ -2,6 +2,10 @@
 
 Transcribe a WAV or MP3 clip in a Dify Workflow. One invocation returns plain transcript text, SRT captions, and structured cues with integer start and end milliseconds. Use the same result for a downstream language model, a caption editor, or a timed media workflow.
 
+## Production readiness
+
+The WAV and MP3 example workflows passed in Dify CE with synthetic HTTPS responses. Successful use of the public Ace transcription route is pending production verification.
+
 ## Setup
 
 1. Install the plugin in Dify 1.17.1 or later.
