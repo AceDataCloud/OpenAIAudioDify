@@ -1,5 +1,7 @@
 # Audio Transcription for Dify
 
+> **Archived standalone plugin.** For new transcription workflows, configure [Ace Data Cloud](https://github.com/AceDataCloud/ModelProviderDify) as your Dify model provider and use its speech-to-text models. Keep an existing workflow on its current installation if it uses the `srt` or `segments` outputs. When moving such a workflow, add and validate its subtitle and timing outputs before switching. The source and examples below remain available.
+
 Transcribe a WAV or MP3 clip in a Dify Workflow. One invocation returns plain transcript text, SRT captions, and structured cues with integer start and end milliseconds. Use the same result for a downstream language model, a caption editor, or a timed media workflow.
 
 ## Setup
